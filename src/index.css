@@ -142,3 +142,21 @@ bdi { display: block; user-select: all; overflow-wrap: anywhere; }
 .account small { grid-column: 1/-1; color: var(--wine); font-size: 13px; }
 footer { padding: 32px; letter-spacing: .12em; }
 footer span { font-size: 12px; }
+
+.location { border-bottom: 1px solid var(--line); }
+.location p { font-size: 18px; }
+.location address { font: normal 15px/2 system-ui, sans-serif; user-select: all; }
+.location button { color: var(--wine); padding: 8px 16px; text-decoration: underline; text-underline-offset: 4px; }
+.location small { display: block; color: var(--wine); }
+.venue-map { height: 260px; margin-top: 18px; background: var(--blush); border-radius: 6px; overflow: hidden; }
+.venue-map img { width: auto; height: auto; object-fit: initial; }
+.location nav { display: flex; margin-top: 20px; gap: 6px; }
+.location a {
+  flex: 1;
+  font: 14px/46px system-ui, sans-serif;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.location a:first-child { background: var(--wine); color: white; border-color: var(--wine); }

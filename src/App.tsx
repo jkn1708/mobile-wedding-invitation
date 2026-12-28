@@ -1,3 +1,4 @@
+import Location from './Location'
 import { useEffect, useRef, useState } from 'react'
 import { invitation, fullDate } from './invitation'
 import { CoverPhoto, Gallery } from './Photos'
@@ -62,6 +63,7 @@ export default function App() {
 
       <Calendar date={date} fullDate={fullDate} />
       <Gallery />
+      <Location venue={venue} />
 
       <section className="gifts">
         <span className="label">With gratitude</span>

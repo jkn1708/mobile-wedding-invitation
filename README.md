@@ -59,3 +59,13 @@ git push
 `src/invitation.ts`의 families에 혼주 이름을, accounts에 양측 예금주와 은행, 계좌번호를 입력합니다. 같은 side로 여러 계좌를 추가할 수 있습니다. 계좌 복사는 HTTPS 또는 localhost에서 사용할 수 있습니다.
 
 빌드 전 기존 dist 폴더를 자동으로 비우므로 원본 파일은 src에 보관하세요.
+
+## 카카오맵 설정
+
+1. 새 PC에서는 프로젝트 최상단의 .env.example을 .env.local로 복사합니다. 기존 .env.local이 있으면 해당 파일을 편집하세요.
+2. VITE_VENUE_ADDRESS에 도로명 주소, VITE_VENUE_LAT에 위도, VITE_VENUE_LNG에 경도를 입력합니다. 예식장이 바뀌면 이 값도 함께 변경하세요.
+3. [카카오디벨로퍼스](https://developers.kakao.com/)에서 앱을 선택하고 카카오맵 → 사용 설정을 ON으로 변경합니다. 첫 번째 활성화 앱에 무료 쿼터가 적용됩니다.
+4. 앱 → 플랫폼 키 → JavaScript 키 → JavaScript SDK 도메인에 http://localhost:5173 및 실제 배포 주소를 등록합니다. 개발 서버의 포트가 다르면 실제 주소를 사용합니다.
+5. VITE_KAKAO_MAP_KEY에 JavaScript 키를 넣고 개발 서버를 다시 시작합니다. 어드민 키와 REST API 키를 넣지 마세요. 배포 환경에서도 네 값을 설정하고 다시 빌드하세요.
+
+JavaScript 키와 위치 정보는 브라우저에 공개됩니다. 키를 사용할 수 있는 도메인을 제한하세요. 키가 없으면 내장 지도 없이 지도 링크를 표시합니다. 티맵 링크는 앱이 설치된 휴대폰에서 사용합니다.
