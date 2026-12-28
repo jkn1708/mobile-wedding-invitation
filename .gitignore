@@ -26,3 +26,8 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+/src/photos/*
+!/src/photos/gallery/
+/src/photos/gallery/*
+!/src/photos/gallery/.gitkeep
