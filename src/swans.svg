@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 232">
+  <defs>
+    <g id="swan" stroke="#315846" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6">
+      <path fill="#fffdf8" d="M41 138q19 5 35-1 24-11 45 3c0-19-29-38-23-68 6-31 51-37 56-5l-9 9q-20-15-25 4c-4 23 49 52 25 78-21 24-90 12-104-20Z"/>
+      <path fill="#fffdf8" d="M122 148C102 117 71 133 41 110c4 14 12 20 19 24l-15-3q29 42 70 23"/>
+      <path fill="none" d="M60 134q14 8 27 8m-25-15q12 7 24 7"/>
+      <path fill="#d45840" d="m154 67 6 17-15-8Z"/>
+      <circle cx="143" cy="63" r="1.8" fill="#315846"/>
+      <path stroke="#769a83" fill="none" d="M29 171h100m-68 8h29m17 3h46m-67 11h31m19 8h15"/>
+    </g>
+  </defs>
+  <circle cx="160" cy="117" r="102" fill="#e2ebdb"/>
+  <path fill="#c94d3d" d="M160 43C130 23 156 14 160 27c6-13 29-4 0 16Z"/>
+  <use href="#swan"/>
+  <use href="#swan" transform="translate(320) scale(-1 1)"/>
+</svg>
