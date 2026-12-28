@@ -60,7 +60,7 @@ export default function App() {
         ))}
       </section>
 
-      <Calendar />
+      <Calendar date={date} fullDate={fullDate} />
       <Gallery />
 
       <section className="gifts">
