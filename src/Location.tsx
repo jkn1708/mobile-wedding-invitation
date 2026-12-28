@@ -63,18 +63,12 @@ function KakaoMap() {
     }
   }, [])
   return failed
-    ? <small>지도를 불러오지 못했어요. 아래 버튼으로 위치를 확인해 주세요.</small>
+    ? <small>지도를 불러오지 못했어요.</small>
     : <div className="venue-map" ref={container} role="region" aria-label="예식장 지도" />
 }
 
 export default function Location({ venue }: { venue: string }) {
   const [status, setStatus] = useState('')
-  const search = encodeURIComponent(address || venue)
-  const name = encodeURIComponent(venue)
-  const kakao = located
-    ? 'https://map.kakao.com/link/to/' + name + ',' + lat + ',' + lng
-    : 'https://map.kakao.com/link/search/' + search
-
   async function copyAddress() {
     try {
       await navigator.clipboard.writeText(address)
@@ -95,11 +89,6 @@ export default function Location({ venue }: { venue: string }) {
         <small role="status">{status}</small>
       </>}
       {key && located && <KakaoMap />}
-      <nav aria-label="지도에서 열기">
-        <a href={kakao} target="_blank" rel="noopener noreferrer">카카오맵</a>
-        <a href={'https://map.naver.com/p/search/' + search} target="_blank" rel="noopener noreferrer">네이버지도</a>
-        {located && <a href={'tmap://route?goalname=' + name + '&goalx=' + lng + '&goaly=' + lat}>티맵 앱</a>}
-      </nav>
     </section>
   )
 }
