@@ -31,3 +31,5 @@ dist-ssr
 !/src/photos/gallery/
 /src/photos/gallery/*
 !/src/photos/gallery/.gitkeep
+
+/print/

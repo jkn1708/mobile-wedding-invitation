@@ -11,7 +11,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "prebuild": "node --input-type=module -e \"import { rm } from 'node:fs/promises'; await rm('dist', { recursive: true, force: true })\""
+    "prebuild": "node --input-type=module -e \"import { rm } from 'node:fs/promises'; await rm('dist', { recursive: true, force: true })\"",
+    "qr": "node scripts/qr.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -23,6 +24,8 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "oxlint": "^1.98.0",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
     "typescript": "~7.1.2",
     "vite": "^8.4.5"
   }

@@ -1,15 +1,6 @@
 import { useRef, useState } from 'react'
 
-const covers = import.meta.glob<string>('./photos/main.{jpg,jpeg,png,webp,avif}', {
-  eager: true, import: 'default', caseSensitive: false,
-})
-const photos = import.meta.glob<string>('./photos/gallery/*.{jpg,jpeg,png,webp,avif}', {
-  eager: true, import: 'default', caseSensitive: false,
-})
-const cover = Object.values(covers)[0]
-const gallery = Object.keys(photos)
-  .sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }))
-  .map(key => photos[key])
+import { cover, gallery } from './photoSources'
 
 function Placeholder() {
   return (
@@ -25,7 +16,7 @@ function Placeholder() {
 export function CoverPhoto() {
   return (
     <div className="cover">
-      {cover ? <img src={cover} alt="신랑 신부 웨딩 사진" /> :
+      {cover ? <img src={cover} fetchPriority="high" alt="신랑 신부 웨딩 사진" /> :
         <div className="placeholder" aria-label="웨딩 사진 자리">
           <svg viewBox="0 0 136 155" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M48 149C49 108 89 85 76 36M53 127Q65 101 52 72M64 103Q77 82 101 73M76 78Q81 56 95 43"/>
@@ -41,28 +32,28 @@ export function CoverPhoto() {
 
 export function Gallery() {
   const dialog = useRef<HTMLDialogElement>(null)
-  const [index, setIndex] = useState(0)
-  const move = (step: number) => setIndex(i => (i + step + gallery.length) % gallery.length)
+  const [index, setIndex] = useState<number | null>(null)
+  const move = (step: number) => setIndex(i => i === null ? null : (i + step + gallery.length) % gallery.length)
   return (
     <section className="gallery">
       <span className="label">Gallery</span>
       <h2>우리의 순간들</h2>
       <div className="grid">
-        {gallery.length ? gallery.map((src, i) => (
+        {gallery.length ? gallery.map(({ thumb }, i) => (
           <button key={i} onClick={() => { setIndex(i); dialog.current?.showModal() }}>
-            <img src={src} alt={'웨딩 사진 ' + (i + 1)} loading="lazy" />
+            <img src={thumb} alt={'웨딩 사진 ' + (i + 1)} loading="lazy" />
           </button>
         )) : Array.from({ length: 6 }, (_, i) => (
           <div className="placeholder" key={i}><Placeholder /></div>
         ))}
       </div>
-      <dialog ref={dialog} aria-label="웨딩 사진 크게 보기" onKeyDown={e => {
+      <dialog ref={dialog} onClose={() => setIndex(null)} aria-label="웨딩 사진 크게 보기" onKeyDown={e => {
         if (e.key === 'ArrowLeft') move(-1)
         if (e.key === 'ArrowRight') move(1)
       }}>
-        {gallery.length > 0 && <img src={gallery[index]} alt={'웨딩 사진 ' + (index + 1)} loading="lazy" />}
+        {index !== null && <img src={gallery[index].full} alt={'웨딩 사진 ' + (index + 1)} loading="lazy" />}
         <div className="controls">
-          {gallery.length > 1 && <>
+          {index !== null && gallery.length > 1 && <>
             <button onClick={() => move(-1)}>이전</button>
             <span aria-live="polite">{index + 1} / {gallery.length}</span>
             <button onClick={() => move(1)}>다음</button>
