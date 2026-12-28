@@ -24,17 +24,17 @@ function Placeholder() {
 
 export function CoverPhoto() {
   return (
-    <div className="frame">
-      <div className="cover">
-        {cover ? <img src={cover} alt="신랑 신부 웨딩 사진" /> :
-          <div className="placeholder"><Placeholder />웨딩 사진</div>}
-      </div>
-      <svg className="bow" viewBox="0 0 144 86" fill="none" stroke="currentColor"
-        strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M71 35C43 7 9-7 12 19S52 38 71 35C45 22 22 17 14 26M73 35C98 9 134-7 132 19S94 39 73 35C96 23 119 15 130 26"/>
-        <path d="M71 36C42 41 53 72 20 68M73 36c22 9 18 43 47 42M66 36Q46 46 48 57M78 36q14 5 19 18"/>
-        <ellipse cx="72" cy="34" rx="6" ry="5" fill="#fffaf3"/>
-      </svg>
+    <div className="cover">
+      {cover ? <img src={cover} alt="신랑 신부 웨딩 사진" /> :
+        <div className="placeholder" aria-label="웨딩 사진 자리">
+          <svg viewBox="0 0 136 155" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M48 149C49 108 89 85 76 36M53 127Q65 101 52 72M64 103Q77 82 101 73M76 78Q81 56 95 43"/>
+            <path d="M55 81C31 78 20 60 21 46C45 55 50 62 55 81ZM22 47Q44 71 55 81M57 112C37 105 24 99 14 84Q44 82 57 112ZM15 85Q42 97 57 112"/>
+            <path d="M76 88Q108 90 123 59Q95 59 76 88ZM122 60Q101 77 76 88M54 124C79 121 93 113 101 99Q76 98 54 124ZM55 123Q74 110 100 100"/>
+            <path d="M76 40C59 35 55 18 59 12Q65 14 70 19Q69 10 76 4Q83 11 82 20Q88 13 92 15Q92 34 76 40ZM70 19Q79 26 76 40M82 20L76 33M92 47Q88 31 105 24Q107 41 92 47Z"/>
+          </svg>
+          <em lang="en">Our Wedding</em>
+        </div>}
     </div>
   )
 }

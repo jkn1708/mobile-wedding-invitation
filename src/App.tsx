@@ -41,7 +41,7 @@ export default function App() {
   return (
     <main>
       <header>
-        <p className="script" lang="en">Our Wedding</p>
+        <p className="masthead" lang="en">Wedding Invitation</p>
         <CoverPhoto />
         <h1>{groom} <i>&amp;</i> {bride}</h1>
         <time dateTime={date}>{fullDate}</time>
