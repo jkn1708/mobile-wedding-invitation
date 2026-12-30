@@ -97,3 +97,5 @@ npm run qr -- https://your-project.pages.dev/
 QR 파일은 Git과 배포 폴더에 포함되지 않습니다. QR은 주소를 직접 담고 있어 제3자 QR 서비스가 필요 없습니다.
 
 같은 명령으로 기본형과 함께 올리브 하트(invitation-olive), 로즈 하트(invitation-rose) SVG와 PNG가 생성됩니다. 하트형은 생성 시 여러 해상도에서 주소를 검사합니다. 실제 인쇄 품질에 따라 인식률이 달라지므로 반드시 시안으로 시험 출력하세요.
+
+QR 전체가 하트 모양인 파일은 print/heart-rose.svg와 print/heart-olive.svg입니다. 같은 이름의 PNG도 생성합니다. 인쇄할 때 가장자리와 밝은 부분을 그대로 유지하고 실제 크기로 시험 출력해 휴대폰으로 확인하세요.

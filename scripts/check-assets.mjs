@@ -42,6 +42,8 @@ try {
   for (const style of ['olive', 'rose']) {
     for (const extension of ['svg', 'png']) {
       const file = join(root, 'print/invitation-' + style + '.' + extension)
+      const heart = join(root, 'print/heart-' + style + '.' + extension)
+      assert.equal(await readCode(heart, 400), 'https://example.pages.dev/')
       assert.equal(await readCode(file, 300), 'https://example.pages.dev/')
     }
   }

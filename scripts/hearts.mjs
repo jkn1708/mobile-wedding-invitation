@@ -74,3 +74,58 @@ export async function hearts(url) {
     console.log(path + ' SVG, PNG 인식 검증 완료')
   }
 }
+
+// A diamond with a semicircle on each upper side forms a heart.
+function silhouette(modules, rose) {
+  const n = modules.size
+  const side = Math.ceil(n * (1 + Math.SQRT1_2)) + 8
+  const tip = side / 2 - n * Math.SQRT1_2 + n * (1 - Math.SQRT1_2) / 4
+  const ink = rose ? '#812e46' : '#364c3a'
+  const svg = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${side} ${side}" width="${side*24}" height="${side*24}">`,
+    `<rect width="${side}" height="${side}" fill="#ffffff"/><g transform="translate(${side/2},${tip}) rotate(45)" fill="${ink}">`,
+  ]
+  const dot = (x,y,r) => svg.push(`<circle cx="${x+.5}" cy="${y+.5}" r="${r}"/>`)
+  const eyes = [[0,0], [n-7,0], [0,n-7]]
+  for (const [x,y] of eyes) {
+    svg.push(`<g transform="translate(${x} ${y})"><rect width="7" height="7" rx="1.8"/><rect x="1" y="1" width="5" height="5" rx="1" fill="white"/><rect x="2" y="2" width="3" height="3" rx=".85" fill="${ink}"/></g>`)
+  }
+  for (let y=0; y<n; y++) {
+    for (let x=0; x<n; x++) {
+      if (!modules.get(y,x) || eyes.some(([a,b]) => x>=a && x<a+7 && y>=b && y<b+7)) continue
+      if (modules.isReserved(y,x)) svg.push(`<rect x="${x}" y="${y}" width="1" height="1" rx=".15"/>`)
+      else dot(x,y,.5)
+    }
+  }
+  let seed = 379
+  for (let y=0; y<n/2; y++) {
+    for (let x=0; x<n; x++) {
+      const distance = Math.hypot(x+.5-n/2,y+.5)
+      if (distance > n/2) continue
+      seed = (seed * 16807) % 2147483647
+      if (distance < n/2-1 && seed % 100 > 52) continue
+      if (y<4) svg.push('<g opacity=".18">')
+      dot(x,-1-y,.49)
+      dot(-1-y,x,.49)
+      if (y<4) svg.push('</g>')
+    }
+  }
+  return Buffer.from(svg.join('') + '</g></svg>')
+}
+
+export async function heartShapes(url) {
+  const { modules } = QRCode.create(url, { errorCorrectionLevel: 'Q' })
+  for (const tone of ['rose', 'olive']) {
+    const svg = silhouette(modules, tone === 'rose')
+    const png = await sharp(svg).png().toBuffer()
+    const path = 'print/heart-' + tone
+
+    for (const width of [240,320,400,600,900]) {
+      if (await readCode(png, width) !== url) throw new Error(tone + ' 하트 외곽 QR 인식 실패')
+    }
+    await sharp(svg).resize(400).png().toFile(path + '-preview.png')
+    console.log(path + ' 하트형 QR 검증 완료')
+    await writeFile(path + '.svg', svg)
+    await writeFile(path + '.png', png)
+  }
+}
