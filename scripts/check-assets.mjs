@@ -1,3 +1,4 @@
+import { readCode } from './hearts.mjs'
 import assert from 'node:assert/strict'
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -38,6 +39,12 @@ try {
   run('https://example.pages.dev')
   assert.match(await readFile(join(root, 'print/invitation.svg'), 'utf8'), /<svg/)
   assert.equal((await sharp(join(root, 'print/invitation.png')).metadata()).format, 'png')
+  for (const style of ['olive', 'rose']) {
+    for (const extension of ['svg', 'png']) {
+      const file = join(root, 'print/invitation-' + style + '.' + extension)
+      assert.equal(await readCode(file, 300), 'https://example.pages.dev/')
+    }
+  }
   console.log('Photo and QR checks passed')
 } finally {
   await rm(root, { recursive: true, force: true })

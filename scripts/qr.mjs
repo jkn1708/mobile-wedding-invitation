@@ -1,3 +1,4 @@
+import { hearts } from './hearts.mjs'
 import { mkdir } from 'node:fs/promises'
 import QRCode from 'qrcode'
 
@@ -15,3 +16,4 @@ await QRCode.toFile('print/invitation.svg', url.href, options)
 await QRCode.toFile('print/invitation.png', url.href, { ...options, scale: 32 })
 console.log('QR 생성 완료: print/invitation.svg, print/invitation.png')
 console.log('인쇄 전 실제 크기로 출력해 다음 주소가 열리는지 확인하세요.', url.href)
+await hearts(url.href)
